@@ -11,10 +11,11 @@ struct ResourceTests {
             let roomPath = prefix + "map/FIXTURE/room_info.bin"
             let info = try RoomBase(library.data(roomPath))
             let tiles = try library.room(roomPath, info: info)
-            guard info.width == 300, info.columns == 2, tiles.count == 2,
-                  tiles.allSatisfy({ $0.width == 256 && $0.height == 256 })
+            guard info.width == 600, info.columns == 3, tiles.count == 3,
+                  tiles.prefix(2).allSatisfy({ $0.width == 256 && $0.height == 256 }),
+                  tiles[2].width == 1, tiles[2].height == 1
             else { throw TestFailure.failed("BTF tile dimensions or BMI dependency resolution") }
-            for tile in tiles {
+            for tile in tiles.prefix(2) {
                 guard let data = tile.dataProvider?.data,
                       Data(data as Data).prefix(4).elementsEqual([24, 40, 50, 255])
                 else { throw TestFailure.failed("BTF RGBA or palette bytes") }

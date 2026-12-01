@@ -25,10 +25,12 @@ for i, kind in enumerate((8, 9), 1):
     raw = raw * 256 * 256 if kind == 8 else raw + bytes(256 * 256)
     (tiles / f"FIXTURE_base1_{i:03}.png").write_bytes(btf(kind, 256, 256, raw))
 
+(tiles / "FIXTURE_base1_003.png").write_bytes(btf(1, 1, 1, bytes(5)))
+
 info = bytearray(40)
 info[:4] = b"BMI\0"
 info[16:23] = b"FIXTURE"
-struct.pack_into("<II", info, 32, 300, 256)
+struct.pack_into("<II", info, 32, 600, 256)
 (tiles.parent / "room_info.bin").write_bytes(info)
 (tree / "sprite.btf").write_bytes(btf(1, 2, 1, bytes([0, 0, 32, 64, 0, 0])))
 (tree / "sprite.plist").write_bytes(plistlib.dumps({

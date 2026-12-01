@@ -83,9 +83,15 @@ final class ResourceLibrary {
         return try info.tiles.map { name in
             let full = prefix + name
             do {
-                let tile = try ResourceImage.read(data(full))
-                guard tile.width == 256, tile.height == 256 else { throw ResourceError.unsupported("expected 256×256 room tile") }
-                return tile
+                let bytes = try data(full)
+                let tile = try ResourceImage.read(bytes)
+                if tile.width == 256 && tile.height == 256 { return tile }
+                // Upstream documents a one-pixel transparent palette record in otherwise 256-pixel tile sets.
+                if tile.width == 1, tile.height == 1, bytes.starts(with: [0x89, 0x42, 0x54, 0x46]),
+                   bytes[16] == 1, let pixels = tile.dataProvider?.data, (pixels as Data).prefix(4).allSatisfy({ $0 == 0 }) {
+                    return tile
+                }
+                throw ResourceError.unsupported("expected 256×256 room tile or transparent BTF placeholder")
             } catch {
                 throw ResourceError.unsupported("\(full): \(error.localizedDescription)")
             }
