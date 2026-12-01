@@ -4,6 +4,12 @@
 	classes = {};
 	objectVersion = 56;
 	objects = {
+		000000000000000000000017 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineQuest.swift; sourceTree = "<group>"; };
+		000000000000000000000021 = { isa = PBXBuildFile; fileRef = 000000000000000000000017; };
+		000000000000000000000018 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentPack.swift; sourceTree = "<group>"; };
+		000000000000000000000022 = { isa = PBXBuildFile; fileRef = 000000000000000000000018; };
+		000000000000000000000019 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		000000000000000000000023 = { isa = PBXBuildFile; fileRef = 000000000000000000000019; };
 		000000000000000000000001 = {
 			isa = PBXProject; buildConfigurationList = 000000000000000000000008; compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en; knownRegions = (en, Base,); mainGroup = 000000000000000000000002; productRefGroup = 000000000000000000000004;
@@ -13,7 +19,7 @@
 			isa = PBXGroup; children = (000000000000000000000003, 000000000000000000000004,); sourceTree = "<group>";
 		};
 		000000000000000000000003 = {
-			isa = PBXGroup; children = (000000000000000000000014, 000000000000000000000015, 000000000000000000000016,); path = UnionX; sourceTree = "<group>";
+			isa = PBXGroup; children = (000000000000000000000014, 000000000000000000000015, 000000000000000000000016, 000000000000000000000017, 000000000000000000000018, 000000000000000000000019, ); path = UnionX; sourceTree = "<group>";
 		};
 		000000000000000000000004 = {
 			isa = PBXGroup; children = (000000000000000000000006,); name = Products; sourceTree = "<group>";
@@ -27,7 +33,7 @@
 			isa = PBXFileReference; explicitFileType = wrapper.application; path = UnionX.app; sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		000000000000000000000007 = {
-			isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000001E, 00000000000000000000001F, 000000000000000000000020,); runOnlyForDeploymentPostprocessing = 0;
+			isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000001E, 00000000000000000000001F, 000000000000000000000020, 000000000000000000000021, 000000000000000000000022, 000000000000000000000023, ); runOnlyForDeploymentPostprocessing = 0;
 		};
 		000000000000000000000008 = {
 			isa = XCConfigurationList; buildConfigurations = (00000000000000000000000C, 00000000000000000000000D,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
@@ -49,18 +55,18 @@
 		};
 		00000000000000000000000E = {
 			isa = XCBuildConfiguration; name = Debug; buildSettings = {
-			CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.2.0; GENERATE_INFOPLIST_FILE = YES;
+			CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.3.0; GENERATE_INFOPLIST_FILE = YES;
 			INFOPLIST_KEY_CFBundleDisplayName = "Re-Union-X"; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; PRODUCT_BUNDLE_IDENTIFIER = org.reunionx.ios;
+			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait; PRODUCT_BUNDLE_IDENTIFIER = org.reunionx.ios;
 			INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to your Re-Union-X server on the local network.";
 			PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = 1;
 			CODE_SIGN_STYLE = Automatic; SKIP_INSTALL = NO; };
 		};
 		00000000000000000000000F = {
 			isa = XCBuildConfiguration; name = Release; buildSettings = {
-			CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.2.0; GENERATE_INFOPLIST_FILE = YES;
+			CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.3.0; GENERATE_INFOPLIST_FILE = YES;
 			INFOPLIST_KEY_CFBundleDisplayName = "Re-Union-X"; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; PRODUCT_BUNDLE_IDENTIFIER = org.reunionx.ios;
+			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait; PRODUCT_BUNDLE_IDENTIFIER = org.reunionx.ios;
 			INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to your Re-Union-X server on the local network.";
 			PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = 1;
 			CODE_SIGN_STYLE = Automatic; SKIP_INSTALL = NO; };

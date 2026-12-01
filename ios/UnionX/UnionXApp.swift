@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 @main
 struct UnionXApp: App {
     var body: some Scene {
-        WindowGroup { ClientView() }
+        WindowGroup { GameView() }
     }
 }
 
@@ -128,10 +128,10 @@ struct ClientView: View {
             NavigationStack {
                 List {
                     Section {
-                        Button("Import authorized asset file") { importing = true }
+                        Button("Import authorized quest pack") { importing = true }
                             .disabled(model.busy)
                     } footer: {
-                        Text("Imported files are stored on this device for future use.")
+                        Text("Supported quest packs are unpacked on this device and appear in the quest journal.")
                     }
                     Section("Imported files") {
                         ForEach(model.assets) { asset in
