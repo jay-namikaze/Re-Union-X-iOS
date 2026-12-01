@@ -23,4 +23,4 @@ for source in "$core"/*.cpp "$lzma"/LzmaDec.c "$lzma"/Alloc.c; do
   objects+=("$obj")
 done
 xcrun --sdk "$platform" libtool -static -o "$output/liblwf.a" "${objects[@]}"
-xcrun lipo -verify_arch "${target[1]}" "$output/liblwf.a"
+xcrun lipo "$output/liblwf.a" -verify_arch "${target[1]}"
