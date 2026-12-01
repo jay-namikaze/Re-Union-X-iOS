@@ -27,9 +27,16 @@ for i, kind in enumerate((8, 9), 1):
 
 (tiles / "FIXTURE_base1_003.png").write_bytes(btf(1, 1, 1, bytes(5)))
 
-info = bytearray(40)
+info = bytearray(40 + 52)
 info[:4] = b"BMI\0"
 info[16:23] = b"FIXTURE"
+struct.pack_into("<H", info, 12, 1)
+info[40:47] = b"FIXTURE"
+info[56:63] = b"overlay"
+struct.pack_into("<IIiiI", info, 72, 2, 1, 10, -2, 0)
+(tiles.parent / "FIXTURE_overlay.png").write_bytes(btf(1, 2, 1, bytes([0, 0, 32, 64, 0, 0])))
+(tiles.parent / "room_cls.bin").write_bytes(struct.pack("<4s3I", b"CLS\0", 2, 1, 1) + bytes([0x80]))
+(tiles.parent / "room_jmp.bin").write_bytes(struct.pack("<4s10i", b"JMP\0", 1, 0, 0, 0, 1, 1, 2, 3, 4, 5))
 struct.pack_into("<II", info, 32, 600, 256)
 (tiles.parent / "room_info.bin").write_bytes(info)
 (tree / "sprite.btf").write_bytes(btf(1, 2, 1, bytes([0, 0, 32, 64, 0, 0])))

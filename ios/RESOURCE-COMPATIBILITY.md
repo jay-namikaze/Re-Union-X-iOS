@@ -1,5 +1,7 @@
 # Resource compatibility
 
+See [Preparing authorized WW 4.3.1 resources](RESOURCE-PREPARATION.md) for storage paths, extraction and LWF dependencies.
+
 Open **Resources** and select an already-extracted directory in Files. The index preserves relative paths and resolves sibling textures and room dependencies, including a directory that wraps the `map/` root. Alternatively, select a standard stored/deflate ZIP (64 MiB archive limit) or a loose texture. Files stay with their provider and the directory remains open for the app session. Pinch and drag to inspect a preview. Select a texture or sprite frame as an overlay before opening a room to display it over the base layer.
 
 | Format | Implemented | Remaining |

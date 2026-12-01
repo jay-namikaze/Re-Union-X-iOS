@@ -1,0 +1,55 @@
+name: Prepare authorized resources
+
+on:
+  workflow_dispatch:
+    inputs:
+      input_folder:
+        description: Input directory name staged on the private runner
+        required: true
+        type: string
+      output_folder:
+        description: New output directory name on the private runner
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    if: github.event.repository.private && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: [self-hosted, linux, authorized-resource-prep]
+    environment: authorized-resource-prep
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extract files locally on the private runner
+        env:
+          STAGING_ROOT: ${{ vars.AUTHORIZED_RESOURCE_ROOT }}
+          INPUT_FOLDER: ${{ inputs.input_folder }}
+          OUTPUT_FOLDER: ${{ inputs.output_folder }}
+        run: |
+          if [[ ! "$INPUT_FOLDER" =~ ^[A-Za-z0-9_-]+$ || ! "$OUTPUT_FOLDER" =~ ^[A-Za-z0-9_-]+$ ||
+                "$STAGING_ROOT" != /* || ! -d "$STAGING_ROOT" ]]; then
+            echo "::error::Configure the authorized-resource staging directory and use simple folder names."
+            exit 1
+          fi
+          input="$(realpath -e "$STAGING_ROOT/$INPUT_FOLDER/misc.mp4")"
+          root="$(realpath -e "$STAGING_ROOT")"
+          if [[ "$input" != "$root/"* || -e "$root/$OUTPUT_FOLDER" || -L "$root/$OUTPUT_FOLDER" ]]; then
+            echo "::error::Input or output is outside the authorized staging contract."
+            exit 1
+          fi
+          for part in "$root/$INPUT_FOLDER"/misc.png "$root/$INPUT_FOLDER"/misc.mp4*; do
+            if [[ -L "$part" ]]; then
+              echo "::error::Resource files must be staged as regular files."
+              exit 1
+            fi
+          done
+          tool_dir="$(mktemp -d)"
+          trap 'rm -rf "$tool_dir"' EXIT
+          bash tools/resource-preparation/build-extractor.sh "$tool_dir"
+          bash tools/resource-preparation/extract-room-files.sh \
+            "$tool_dir/khuxdecrypt3" "$input" "$root/$OUTPUT_FOLDER"
