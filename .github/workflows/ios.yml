@@ -58,6 +58,15 @@ jobs:
           ref: c3b7551221c04d68f32698d5b14363e49f53ba52
           path: .deps/lwf
           persist-credentials: false
+      - name: Exercise the native bridge using synthetic LWF
+        run: |
+          bash tools/ci/build-lwf.sh "$GITHUB_WORKSPACE/.deps/lwf" "$RUNNER_TEMP/lwf-host" macosx
+          python3 ios/Tests/make_lwf_fixture.py "$RUNNER_TEMP/fixture.lwf"
+          xcrun clang++ -arch "$(uname -m)" -std=c++17 -fobjc-arc \
+            -I .deps/lwf/cplusplus/core -I .deps/lwf/cplusplus/supports/lzma \
+            ios/Native/UnionXLWF.mm ios/Tests/NativeLWFTests.mm "$RUNNER_TEMP/lwf-host/liblwf.a" \
+            -framework Foundation -framework CoreGraphics -o "$RUNNER_TEMP/lwf-tests"
+          "$RUNNER_TEMP/lwf-tests" "$RUNNER_TEMP/fixture.lwf" "$RUNNER_TEMP/fixture.compressed.lwf"
       - name: Build LWF and LZMA for ARM64 iPhoneOS
         run: bash tools/ci/build-lwf.sh "$GITHUB_WORKSPACE/.deps/lwf" "$RUNNER_TEMP/lwf"
       - name: Archive release build for iPhoneOS

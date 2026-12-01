@@ -3,6 +3,8 @@
 #include "lwf_core.h"
 #include "lwf_data.h"
 #include "lwf_renderer.h"
+#include "LzmaDec.h"
+#include <cstdlib>
 
 #include <algorithm>
 #include <cmath>
@@ -41,6 +43,42 @@ struct Reader {
 bool index(int i, size_t count) { return i >= 0 && static_cast<size_t>(i) < count; }
 bool span(int start, int count, int total) {
     return start >= 0 && count >= 0 && start <= total && count <= total - start;
+}
+
+NSData *uncompressed(NSData *data) {
+    if (data.length < 8 || data.length > 8 * 1024 * 1024) return nil;
+    auto *bytes = static_cast<const unsigned char *>(data.bytes);
+    if (!(bytes[7] & F::OPTION_COMPRESSED)) return data;
+    if (memcmp(bytes, "LWF", 3) || bytes[3] != 0 ||
+        (bytes[4] != 0x13 && bytes[4] != 0x14) || bytes[5] != 0x12 || bytes[6] != 0x11) return nil;
+    size_t header = bytes[4] == 0x14 ? sizeof(F::Header) : sizeof(F::HeaderCompat);
+    if (data.length <= header + 13) return nil;
+    uint32_t total;
+    memcpy(&total, bytes + header - 4, sizeof(total));
+    if (total <= header || total > 8 * 1024 * 1024) return nil;
+    const unsigned char *properties = bytes + header;
+    uint32_t dictionary;
+    uint64_t declared;
+    memcpy(&dictionary, properties + 1, sizeof(dictionary));
+    memcpy(&declared, properties + 5, sizeof(declared));
+    if (dictionary > 32 * 1024 * 1024 || declared != total - header) return nil;
+    NSMutableData *result = [NSMutableData dataWithLength:total];
+    auto *output = static_cast<unsigned char *>(result.mutableBytes);
+    memcpy(output, bytes, header);
+    output[7] &= ~F::OPTION_COMPRESSED;
+    ISzAlloc allocator = {
+        [](void *, size_t bytes) -> void * { return malloc(bytes); },
+        [](void *, void *address) { free(address); }
+    };
+    SizeT destination = total - header;
+    SizeT source = data.length - header - 13;
+    const size_t supplied = source;
+    ELzmaStatus status;
+    auto code = LzmaDecode(output + header, &destination, properties + 13, &source,
+                           properties, 5, LZMA_FINISH_END, &status, &allocator);
+    if (code != SZ_OK || destination != total - header || source != supplied ||
+        (status != LZMA_STATUS_FINISHED_WITH_MARK && status != LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK)) return nil;
+    return result;
 }
 
 bool supported(NSData *data) {
@@ -190,6 +228,8 @@ public:
         }
         CGImageRef texture = found->second;
         if (!texture) return {};
+        if (static_cast<size_t>(f.u) + f.w > CGImageGetWidth(texture) ||
+            static_cast<size_t>(f.v) + f.h > CGImageGetHeight(texture)) { unresolved++; return {}; }
         CGImageRef image = CGImageCreateWithImageInRect(texture, CGRectMake(f.u, f.v, f.w, f.h));
         if (!image) { unresolved++; return {}; }
         return std::make_shared<BitmapRenderer>(runtime, context, blend, image,
@@ -204,7 +244,9 @@ public:
 }
 
 - (nullable instancetype)initWithData:(NSData *)data textureLoader:(UnionXTextureLoader)loader {
-    if (!(self = [super init]) || !supported(data)) return nil;
+    if (!(self = [super init])) return nil;
+    data = uncompressed(data);
+    if (!data || !supported(data)) return nil;
     auto parsed = std::make_shared<LWF::Data>(data.bytes, data.length);
     if (!parsed->Check()) return nil;
     _factory = std::make_shared<Factory>(loader);

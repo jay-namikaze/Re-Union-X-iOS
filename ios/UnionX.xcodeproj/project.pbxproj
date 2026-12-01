@@ -64,7 +64,7 @@
 			isa = XCBuildConfiguration; name = Debug; buildSettings = {
 			CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.5.0;
 SWIFT_OBJC_BRIDGING_HEADER = Native/UnionXLWF.h; CLANG_CXX_LANGUAGE_STANDARD = "c++17"; CLANG_ENABLE_OBJC_ARC = YES;
-HEADER_SEARCH_PATHS = "$(LWF_ROOT)/cplusplus/core"; GENERATE_INFOPLIST_FILE = YES;
+HEADER_SEARCH_PATHS = ("$(LWF_ROOT)/cplusplus/core", "$(LWF_ROOT)/cplusplus/supports/lzma",); GENERATE_INFOPLIST_FILE = YES;
 			INFOPLIST_KEY_CFBundleDisplayName = "Re-Union-X"; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; PRODUCT_BUNDLE_IDENTIFIER = org.reunionx.ios;
 			INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to your Re-Union-X server on the local network.";
@@ -75,7 +75,7 @@ HEADER_SEARCH_PATHS = "$(LWF_ROOT)/cplusplus/core"; GENERATE_INFOPLIST_FILE = YE
 			isa = XCBuildConfiguration; name = Release; buildSettings = {
 			CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.5.0;
 SWIFT_OBJC_BRIDGING_HEADER = Native/UnionXLWF.h; CLANG_CXX_LANGUAGE_STANDARD = "c++17"; CLANG_ENABLE_OBJC_ARC = YES;
-HEADER_SEARCH_PATHS = "$(LWF_ROOT)/cplusplus/core"; GENERATE_INFOPLIST_FILE = YES;
+HEADER_SEARCH_PATHS = ("$(LWF_ROOT)/cplusplus/core", "$(LWF_ROOT)/cplusplus/supports/lzma",); GENERATE_INFOPLIST_FILE = YES;
 			INFOPLIST_KEY_CFBundleDisplayName = "Re-Union-X"; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; PRODUCT_BUNDLE_IDENTIFIER = org.reunionx.ios;
 			INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to your Re-Union-X server on the local network.";

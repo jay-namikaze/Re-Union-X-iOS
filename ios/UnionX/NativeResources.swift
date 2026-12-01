@@ -15,7 +15,7 @@ extension ResourceLibrary {
             }
             return nil
         }) else {
-            throw ResourceError.unsupported("LWF requires an uncompressed, script-free format 13/14 flat bitmap clip")
+            throw ResourceError.unsupported("LWF requires a script-free format 13/14 flat bitmap clip")
         }
         return clip
     }
