@@ -28,7 +28,7 @@ jobs:
   unsigned-ipa:
     if: github.event_name == 'pull_request' || inputs.build_ipa
     needs: validate
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
