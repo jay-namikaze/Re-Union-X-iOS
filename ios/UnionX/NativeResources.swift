@@ -11,7 +11,7 @@ extension ResourceLibrary {
             guard !name.contains("\\"), !components.contains(where: { $0.isEmpty || $0 == "." || $0 == ".." })
             else { return nil }
             for candidate in [prefix + name, name] where self.contains(candidate) {
-                if let bytes = try? self.data(candidate), let texture = try? ResourceImage.read(bytes) { return texture }
+                if let bytes = try? self.data(candidate), let texture = try? ResourceImage.read(bytes) { return UnionXTexture(image: texture) }
             }
             return nil
         }) else {

@@ -19,10 +19,10 @@ int main(int argc, const char **argv) {
                 kCGBitmapByteOrder32Big | kCGImageAlphaPremultipliedLast);
             CGImageRef texture = CGBitmapContextCreateImage(pixel);
             __block NSUInteger bindings = 0;
-            UnionXLWF *clip = [[UnionXLWF alloc] initWithData:bytes textureLoader:^CGImageRef(NSString *name) {
-                if (![name isEqualToString:@"pixel.png"]) return nullptr;
+            UnionXLWF *clip = [[UnionXLWF alloc] initWithData:bytes textureLoader:^UnionXTexture *(NSString *name) {
+                if (![name isEqualToString:@"pixel.png"]) return nil;
                 bindings++;
-                return texture;
+                return [[UnionXTexture alloc] initWithImage:texture];
             }];
             require(clip != nil && clip.canvasSize.width == 4, @"LWF fixture failed validation");
             unsigned char output[32] = {0};
@@ -40,8 +40,8 @@ int main(int argc, const char **argv) {
                     (first == 0 && firstShifted == 128 && second == 128 && secondShifted == 0),
                     @"LWF timeline did not move and draw the alpha bitmap");
             NSData *truncated = [bytes subdataWithRange:NSMakeRange(0, 16)];
-            require([[UnionXLWF alloc] initWithData:truncated textureLoader:^CGImageRef(NSString *name) {
-                return nullptr;
+            require([[UnionXLWF alloc] initWithData:truncated textureLoader:^UnionXTexture *(NSString *name) {
+                return nil;
             }] == nil, @"truncated LWF accepted");
             CGContextRelease(outputContext);
             CGImageRelease(texture);

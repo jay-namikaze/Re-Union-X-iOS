@@ -3,7 +3,12 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-typedef CGImageRef _Nullable (^UnionXTextureLoader)(NSString *filename);
+@interface UnionXTexture : NSObject
+- (instancetype)initWithImage:(CGImageRef)image NS_SWIFT_NAME(init(image:));
+@property(nonatomic, readonly) CGImageRef image;
+@end
+
+typedef UnionXTexture * _Nullable (^UnionXTextureLoader)(NSString *filename);
 
 @interface UnionXLWF : NSObject
 @property(nonatomic, readonly) CGSize canvasSize;

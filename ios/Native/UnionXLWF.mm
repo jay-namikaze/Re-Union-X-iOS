@@ -222,7 +222,8 @@ public:
         auto found = textures.find(name);
         if (found == textures.end()) {
             NSString *key = [[NSString alloc] initWithBytes:name.data() length:name.size() encoding:NSUTF8StringEncoding];
-            CGImageRef texture = key ? loader(key) : nullptr;
+            UnionXTexture *binding = key ? loader(key) : nil;
+            CGImageRef texture = binding ? binding.image : nullptr;
             found = textures.emplace(name, texture ? CGImageRetain(texture) : nullptr).first;
             if (!texture) unresolved++;
         }
@@ -237,6 +238,17 @@ public:
     }
 };
 }
+
+@implementation UnionXTexture {
+    CGImageRef _image;
+}
+- (instancetype)initWithImage:(CGImageRef)image {
+    if ((self = [super init])) _image = CGImageRetain(image);
+    return self;
+}
+- (CGImageRef)image { return _image; }
+- (void)dealloc { if (_image) CGImageRelease(_image); }
+@end
 
 @implementation UnionXLWF {
     std::shared_ptr<LWF::LWF> _runtime;
