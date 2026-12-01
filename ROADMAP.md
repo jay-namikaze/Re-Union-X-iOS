@@ -36,3 +36,7 @@ The first release gate is an end-to-end story quest on a modern ARM64 iPhone usi
 ## Phase 2 implementation decision
 
 Proceed with the independent SwiftUI client against the pinned Re-Union-X service. The original-client preflight remains open in parallel. The first implementation establishes the iOS build, wire protocol, player inspection, cached quest list, and asset import. The connected gameplay gate still requires resource loading, rendering, combat, reward application, and a cold-restart check on a physical iPhone.
+
+## Resource compatibility milestone
+
+The original offline prototype is archived at `test/lantern-marsh-prototype`. The compatibility build starts from Phase 2 and adds a resource viewer for files supplied by the operator. Verify an extracted room base layer and optional imported sprite overlay on a physical iPhone before treating the renderer as game-compatible. See [format support and blockers](ios/RESOURCE-COMPATIBILITY.md).

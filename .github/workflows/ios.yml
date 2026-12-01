@@ -46,6 +46,11 @@ jobs:
         run: |
           xcrun swiftc ios/UnionX/Protocol.swift ios/Tests/ProtocolTests.swift -o "$RUNNER_TEMP/protocol-tests"
           "$RUNNER_TEMP/protocol-tests"
+      - name: Decode synthetic resource fixtures
+        run: |
+          python3 ios/Tests/make_resource_fixtures.py "$RUNNER_TEMP/resource-fixtures"
+          xcrun swiftc ios/UnionX/Resources.swift ios/UnionX/ResourceLibrary.swift ios/Tests/ResourceTests.swift -o "$RUNNER_TEMP/resource-tests"
+          "$RUNNER_TEMP/resource-tests" "$RUNNER_TEMP/resource-fixtures"
       - name: Archive release build for iPhoneOS
         run: |
           xcodebuild archive \

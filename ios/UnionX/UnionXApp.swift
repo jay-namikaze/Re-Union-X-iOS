@@ -65,6 +65,9 @@ struct ClientView: View {
 
     var body: some View {
         TabView {
+            ResourceView()
+                .tabItem { Label("Resources", systemImage: "photo.on.rectangle") }
+
             NavigationStack {
                 Form {
                     Section("Server") {
