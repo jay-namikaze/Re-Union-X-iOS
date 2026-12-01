@@ -40,6 +40,10 @@ are sent back.
 helped, in any way, is listed in the [credits](#credits)**, and that matters a lot to us. Each of us has a life and a job: without
 these models we could never have come this far in so little time, however much we love the game.
 
+## iOS restoration
+
+See the [iOS roadmap](ROADMAP.md), [upstream audit](docs/UPSTREAM-AUDIT.md), and [iOS build contract](ios/README.md). The first milestone is one playable story quest on a physical ARM64 iPhone.
+
 ## Status
 
 | Phase | Description | Status |
