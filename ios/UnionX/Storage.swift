@@ -34,7 +34,8 @@ struct LocalStore: Sendable {
                       let file = try fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.fileSizeKey]).first
                 else { return nil }
                 let size = try file.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
-                return Asset(id: folder.lastPathComponent, name: file.lastPathComponent, size: Int64(size))
+                let quest = try? loadQuest(id: folder.lastPathComponent)
+                return Asset(id: folder.lastPathComponent, name: quest?.title ?? file.lastPathComponent, size: Int64(size))
             }.sorted { ($0.name, $0.id) < ($1.name, $1.id) }
     }
 
@@ -51,7 +52,9 @@ struct LocalStore: Sendable {
         let staging = assetRoot.appendingPathComponent("." + id, isDirectory: true)
         try fm.createDirectory(at: staging, withIntermediateDirectories: false)
         defer { try? fm.removeItem(at: staging) }
-        try fm.copyItem(at: source, to: staging.appendingPathComponent(source.lastPathComponent))
+        let pack = try ContentPack.read(source)
+        try JSONEncoder().encode(pack.quest).write(to: staging.appendingPathComponent("quest.json"))
+        try pack.portraitPNG?.write(to: staging.appendingPathComponent("portrait.png"))
         var final = assetRoot.appendingPathComponent(id, isDirectory: true)
         var backup = URLResourceValues()
         backup.isExcludedFromBackup = true
@@ -61,6 +64,19 @@ struct LocalStore: Sendable {
         // Reapply the attribute to the published directory if the provider changed it on move.
         do { try final.setResourceValues(backup) }
         catch { try? fm.removeItem(at: final); throw error }
+    }
+
+    func loadQuest(id: String) throws -> OfflineQuest {
+        guard UUID(uuidString: id) != nil else { throw PackError.invalid }
+        let data = try Data(contentsOf: assetRoot.appendingPathComponent(id).appendingPathComponent("quest.json"))
+        let quest = try JSONDecoder().decode(OfflineQuest.self, from: data)
+        guard quest.valid else { throw PackError.invalid }
+        return quest
+    }
+
+    func portrait(id: String) -> Data? {
+        guard UUID(uuidString: id) != nil else { return nil }
+        return try? Data(contentsOf: assetRoot.appendingPathComponent(id).appendingPathComponent("portrait.png"))
     }
 
     func removeAsset(_ asset: Asset) throws {

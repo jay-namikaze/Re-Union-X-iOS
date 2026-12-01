@@ -36,3 +36,7 @@ The first release gate is an end-to-end story quest on a modern ARM64 iPhone usi
 ## Phase 2 implementation decision
 
 Proceed with the independent SwiftUI client against the pinned Re-Union-X service. The original-client preflight remains open in parallel. The first implementation establishes the iOS build, wire protocol, player inspection, cached quest list, and asset import. The connected gameplay gate still requires resource loading, rendering, combat, reward application, and a cold-restart check on a physical iPhone.
+
+## Phase 3 implementation decision
+
+The user reported a signed Phase 2 launch on a physical iPhone 13 with all three tabs rendering and navigation working. The iOS version and connected quest behavior were not recorded. Phase 3 puts a standalone original offline quest first and retains the connected client in Settings. Upstream campaign data stays subject to provenance review and connected gameplay remains an open verification track.

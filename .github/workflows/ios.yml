@@ -46,6 +46,10 @@ jobs:
         run: |
           xcrun swiftc ios/UnionX/Protocol.swift ios/Tests/ProtocolTests.swift -o "$RUNNER_TEMP/protocol-tests"
           "$RUNNER_TEMP/protocol-tests"
+      - name: Play the offline quest in the engine test
+        run: |
+          xcrun swiftc ios/UnionX/OfflineQuest.swift ios/UnionX/ContentPack.swift ios/Tests/OfflineTests.swift -o "$RUNNER_TEMP/offline-tests"
+          "$RUNNER_TEMP/offline-tests"
       - name: Archive release build for iPhoneOS
         run: |
           xcodebuild archive \
