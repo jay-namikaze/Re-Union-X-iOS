@@ -1,0 +1,62 @@
+name: iOS build
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ios.yml'
+      - 'ios/**'
+      - 'tools/ci/**'
+  workflow_dispatch:
+    inputs:
+      build_ipa:
+        description: Build unsigned IPA
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash -n tools/ci/package-unsigned-ipa.sh
+
+  unsigned-ipa:
+    if: github.event_name == 'workflow_dispatch' && inputs.build_ipa
+    needs: validate
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check build prerequisites
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          if [[ ! -f ios/UnionX.xcodeproj/project.pbxproj || ! -f ios/UnionX.xcodeproj/xcshareddata/xcschemes/UnionX.xcscheme ]]; then
+            echo '::error::The iOS project and shared scheme are missing. See ios/README.md.'
+            exit 1
+          fi
+      - name: Archive release build for iPhoneOS
+        run: |
+          xcodebuild archive \
+            -project ios/UnionX.xcodeproj -scheme UnionX -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/UnionX.xcarchive" \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+      - name: Validate app and package unsigned IPA
+        run: |
+          bash tools/ci/package-unsigned-ipa.sh \
+            "$RUNNER_TEMP/UnionX.xcarchive" "$RUNNER_TEMP/UnionX-unsigned-arm64.ipa"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UnionX-unsigned-arm64
+          path: ${{ runner.temp }}/UnionX-unsigned-arm64.ipa
+          if-no-files-found: error
+          retention-days: 7

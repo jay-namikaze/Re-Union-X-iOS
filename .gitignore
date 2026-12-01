@@ -117,3 +117,20 @@ server/tables/keyblade_levels.json
 recon/tools/master_types.py
 recon/tools/response_schema.py
 recon/tools/batch_schema.py
+
+# iOS restoration workspace
+/private/
+/out/
+/build/
+DerivedData/
+*.xcarchive/
+*.xcuserstate
+xcuserdata/
+*.app/
+*.ipa
+*.apk
+*.obb
+*.mobileprovision
+*.p12
+.env
+.env.local
