@@ -1,19 +1,11 @@
-# iOS build contract
+# Native iOS client
 
-This directory is reserved for the chosen source-build client. There is no Xcode project, game source or buildable target here today.
+The UnionX SwiftUI app targets iPhoneOS 17 or later. It connects to an existing Re-Union-X server, retrieves the player and story stage list, joins available stage master rows, and stores the last successful snapshot on device. The Files picker imports authorized files into app-local storage. Imported files are catalogued for future consumption.
 
-The workflow checks packaging script syntax on pull requests and on manual dispatch. Dispatch with **Build unsigned IPA** enabled after providing:
+Enter your server's HTTPS origin in Connection. Configure upstream `KHUX_SESSION_BASE` to the same origin, including the port, and use a certificate trusted by the iPhone. The pinned upstream serves one save per process. Use a dedicated server instance for each test player. A newcomer can inspect stage data without creating a player. An existing server save is needed to exercise the existing-player login flow. The app does not retain session keys or tokens across refreshes.
 
-- `ios/UnionX.xcodeproj` and a committed shared `UnionX` scheme whose Release archive installs the single iOS app.
-- Native ARM64 iPhoneOS dependencies, a deployment target tested on the intended iOS versions, and locked or checked-in dependency metadata. Update the workflow alongside any project or scheme rename.
-- A redistributable build configuration that excludes original archives, game assets and data, and private inputs. Resolve signing-dependent capabilities as part of the source target design.
+The macOS workflow compiles the protocol fixture harness and archives the app for generic ARM64 iPhoneOS. Pull requests touching the iOS files and manual dispatch with **Build unsigned IPA** enabled run the archive and upload. The unsigned IPA needs downstream signing and provisioning. It contains no game data or assets.
 
-The workflow uses `macos-15`, records the selected Xcode and SDK, archives for generic iOS with signing disabled, and packs `Payload/<product>.app`. Pin an exact installed Xcode version once the source target establishes its SDK requirements. The packager checks the app metadata, main executable ARM64 slice and Mach-O device platform, and rejects a signature or embedded profile on the main app. The first target should avoid app extensions or embedded code until their slice, signature and entitlement checks are added. Retention is seven days. The unsigned archive is for downstream signing and provisioning. Installation and play must be verified on a device.
+Fixtures use synthetic IDs and keys with request and response shapes from `server/server.js` at `febb056`, including its AES-CBC and MD5 stage file format. Test coverage includes bootstrap, login, newcomer behavior, origin checks, stage retrieval and a snapshot serialization round trip. Fixture success establishes protocol behavior against this contract. Live server behavior and physical-device launch and gameplay require separate verification.
 
-Local Cloud check:
-
-```sh
-bash -n tools/ci/package-unsigned-ipa.sh
-```
-
-See [the original-client preflight](ORIGINAL-CLIENT.md) for the first Phase 2 compatibility check.
+The [original-client preflight](ORIGINAL-CLIENT.md) remains available as a separate compatibility investigation.

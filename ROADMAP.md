@@ -32,3 +32,7 @@ The first release gate is an end-to-end story quest on a modern ARM64 iPhone usi
 - Map the state used by the connected quest into local storage and a service boundary. Start with the same validated request semantics, then choose an in-process implementation suitable for iOS app lifecycle and sandboxing.
 - Use versioned saves, atomic updates and idempotent reward commits. Define migrations, recovery and user-controlled backup/restore. Keep the remote progression path available during validation.
 - Stage the minimal authorized local resources before enabling offline play. In airplane mode, cold launch, load the save, finish a real quest, restart and verify progress. Test resource or save failure recovery on device. Expand to the supported campaign and defer Photon multiplayer until after the single-player loop is stable.
+
+## Phase 2 implementation decision
+
+Proceed with the independent SwiftUI client against the pinned Re-Union-X service. The original-client preflight remains open in parallel. The first implementation establishes the iOS build, wire protocol, player inspection, cached quest list, and asset import. The connected gameplay gate still requires resource loading, rendering, combat, reward application, and a cold-restart check on a physical iPhone.
