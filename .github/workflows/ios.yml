@@ -49,8 +49,17 @@ jobs:
       - name: Decode synthetic resource fixtures
         run: |
           python3 ios/Tests/make_resource_fixtures.py "$RUNNER_TEMP/resource-fixtures"
-          xcrun swiftc ios/UnionX/Resources.swift ios/UnionX/ResourceLibrary.swift ios/Tests/ResourceTests.swift -o "$RUNNER_TEMP/resource-tests"
+          xcrun swiftc ios/UnionX/Resources.swift ios/UnionX/ResourceLibrary.swift ios/UnionX/RoomScene.swift ios/Tests/ResourceTests.swift -o "$RUNNER_TEMP/resource-tests"
           "$RUNNER_TEMP/resource-tests" "$RUNNER_TEMP/resource-fixtures"
+      - name: Fetch pinned GREE LWF
+        uses: actions/checkout@v4
+        with:
+          repository: gree/lwf
+          ref: c3b7551221c04d68f32698d5b14363e49f53ba52
+          path: .deps/lwf
+          persist-credentials: false
+      - name: Build LWF and LZMA for ARM64 iPhoneOS
+        run: bash tools/ci/build-lwf.sh "$GITHUB_WORKSPACE/.deps/lwf" "$RUNNER_TEMP/lwf"
       - name: Archive release build for iPhoneOS
         run: |
           xcodebuild archive \
@@ -59,7 +68,8 @@ jobs:
             -archivePath "$RUNNER_TEMP/UnionX.xcarchive" \
             ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            OTHER_LDFLAGS="-Wl,-no_adhoc_codesign"
+            LWF_ROOT="$GITHUB_WORKSPACE/.deps/lwf" \
+            OTHER_LDFLAGS="-Wl,-no_adhoc_codesign $RUNNER_TEMP/lwf/liblwf.a -lc++"
       - name: Validate app and package unsigned IPA
         run: |
           bash tools/ci/package-unsigned-ipa.sh \

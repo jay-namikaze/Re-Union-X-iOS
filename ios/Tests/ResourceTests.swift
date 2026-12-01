@@ -20,6 +20,12 @@ struct ResourceTests {
                       Data(data as Data).prefix(4).elementsEqual([24, 40, 50, 255])
                 else { throw TestFailure.failed("BTF RGBA or palette bytes") }
             }
+            let scene = try RoomScene(library: library, path: roomPath, bytes: library.data(roomPath))
+            guard scene.layers.count == 2, scene.layers[1].frame.origin.y == -2,
+                  scene.collision?.walkable(x: 0, y: 0) == false,
+                  scene.collision?.walkable(x: 1, y: 0) == true,
+                  scene.jumps?.segments.first?.height == 5
+            else { throw TestFailure.failed("BMI layer, CLS bitmap or JMP parsing") }
             let atlasPath = prefix + "sprite.plist"
             let frames = try library.atlas(atlasPath, bytes: library.data(atlasPath))
             guard frames.map(\.id) == ["frame_1", "frame_2"], frames[0].image.width == 1

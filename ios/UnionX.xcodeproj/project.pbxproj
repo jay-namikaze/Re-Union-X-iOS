@@ -4,6 +4,13 @@
 	classes = {};
 	objectVersion = 56;
 	objects = {
+		00000000000000000000001A = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnionX/RoomScene.swift; sourceTree = SOURCE_ROOT; };
+		000000000000000000000024 = { isa = PBXBuildFile; fileRef = 00000000000000000000001A; };
+		00000000000000000000001B = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnionX/NativeResources.swift; sourceTree = SOURCE_ROOT; };
+		000000000000000000000025 = { isa = PBXBuildFile; fileRef = 00000000000000000000001B; };
+		00000000000000000000001C = { isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = Native/UnionXLWF.mm; sourceTree = SOURCE_ROOT; };
+		000000000000000000000026 = { isa = PBXBuildFile; fileRef = 00000000000000000000001C; };
+		00000000000000000000001D = { isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Native/UnionXLWF.h; sourceTree = SOURCE_ROOT; };
 		000000000000000000000017 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Resources.swift; sourceTree = "<group>"; };
 		000000000000000000000021 = { isa = PBXBuildFile; fileRef = 000000000000000000000017; };
 		000000000000000000000018 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResourceLibrary.swift; sourceTree = "<group>"; };
@@ -19,7 +26,7 @@
 			isa = PBXGroup; children = (000000000000000000000003, 000000000000000000000004,); sourceTree = "<group>";
 		};
 		000000000000000000000003 = {
-			isa = PBXGroup; children = (000000000000000000000014, 000000000000000000000015, 000000000000000000000016, 000000000000000000000017, 000000000000000000000018, 000000000000000000000019, ); path = UnionX; sourceTree = "<group>";
+			isa = PBXGroup; children = (000000000000000000000014, 000000000000000000000015, 000000000000000000000016, 000000000000000000000017, 000000000000000000000018, 000000000000000000000019, 00000000000000000000001A, 00000000000000000000001B, 00000000000000000000001C, 00000000000000000000001D, ); path = UnionX; sourceTree = "<group>";
 		};
 		000000000000000000000004 = {
 			isa = PBXGroup; children = (000000000000000000000006,); name = Products; sourceTree = "<group>";
@@ -33,7 +40,7 @@
 			isa = PBXFileReference; explicitFileType = wrapper.application; path = UnionX.app; sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		000000000000000000000007 = {
-			isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000001E, 00000000000000000000001F, 000000000000000000000020, 000000000000000000000021, 000000000000000000000022, 000000000000000000000023, ); runOnlyForDeploymentPostprocessing = 0;
+			isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000001E, 00000000000000000000001F, 000000000000000000000020, 000000000000000000000021, 000000000000000000000022, 000000000000000000000023, 000000000000000000000024, 000000000000000000000025, 000000000000000000000026, ); runOnlyForDeploymentPostprocessing = 0;
 		};
 		000000000000000000000008 = {
 			isa = XCConfigurationList; buildConfigurations = (00000000000000000000000C, 00000000000000000000000D,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
@@ -55,7 +62,9 @@
 		};
 		00000000000000000000000E = {
 			isa = XCBuildConfiguration; name = Debug; buildSettings = {
-			CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.4.0; GENERATE_INFOPLIST_FILE = YES;
+			CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.5.0;
+SWIFT_OBJC_BRIDGING_HEADER = Native/UnionXLWF.h; CLANG_CXX_LANGUAGE_STANDARD = "c++17"; CLANG_ENABLE_OBJC_ARC = YES;
+HEADER_SEARCH_PATHS = "$(LWF_ROOT)/cplusplus/core"; GENERATE_INFOPLIST_FILE = YES;
 			INFOPLIST_KEY_CFBundleDisplayName = "Re-Union-X"; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; PRODUCT_BUNDLE_IDENTIFIER = org.reunionx.ios;
 			INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to your Re-Union-X server on the local network.";
@@ -64,7 +73,9 @@
 		};
 		00000000000000000000000F = {
 			isa = XCBuildConfiguration; name = Release; buildSettings = {
-			CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.4.0; GENERATE_INFOPLIST_FILE = YES;
+			CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.5.0;
+SWIFT_OBJC_BRIDGING_HEADER = Native/UnionXLWF.h; CLANG_CXX_LANGUAGE_STANDARD = "c++17"; CLANG_ENABLE_OBJC_ARC = YES;
+HEADER_SEARCH_PATHS = "$(LWF_ROOT)/cplusplus/core"; GENERATE_INFOPLIST_FILE = YES;
 			INFOPLIST_KEY_CFBundleDisplayName = "Re-Union-X"; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; PRODUCT_BUNDLE_IDENTIFIER = org.reunionx.ios;
 			INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to your Re-Union-X server on the local network.";
