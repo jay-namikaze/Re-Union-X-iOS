@@ -1,0 +1,101 @@
+{
+  "key": "0123456789abcdef0123456789abcdef",
+  "emptyForm": "Y93VGvtml1ujTEiTkqi9kQ==",
+  "stage": "0qlUWRtyyfYIYt2gE6DeZDrzrJHELtX2PYpj24XXZqBONc3cMfKDFknbak3KGw8GBfeMvTXtfPHColcV8wBHsZISMLgNz0Ak0k/wEUjcj1HCbSP0LiDg5Zkhc6ABygA0",
+  "responses": {
+    "/login/token": {
+      "url": "https://fixture.example/session",
+      "nativeToken": "synthetic-token"
+    },
+    "/session": {
+      "nativeSessionId": "synthetic-session",
+      "sharedSecurityKey": "0123456789abcdef0123456789abcdef"
+    },
+    "/system/login": {
+      "ret": {
+        "isMaintenance": false,
+        "isKhuxMaintenance": false,
+        "sessionTO": false,
+        "versionRes": 5
+      },
+      "systemLogin": {
+        "newcomerKhux": false
+      }
+    },
+    "/system/coppa": {
+      "ret": {
+        "isMaintenance": false,
+        "isKhuxMaintenance": false,
+        "sessionTO": false,
+        "versionRes": 5
+      },
+      "misc": {
+        "116": 1
+      }
+    },
+    "/khux/login": {
+      "ret": {
+        "isMaintenance": false,
+        "isKhuxMaintenance": false,
+        "sessionTO": false,
+        "versionRes": 5
+      },
+      "gameLogin": {
+        "acquirableLoginBonus": false
+      }
+    },
+    "/user": {
+      "ret": {
+        "isMaintenance": false,
+        "isKhuxMaintenance": false,
+        "sessionTO": false,
+        "versionRes": 5
+      },
+      "userData": {
+        "user": {
+          "userId": 1,
+          "userName": "Fixture"
+        }
+      }
+    },
+    "/system/master/20200423": {
+      "ret": {
+        "isMaintenance": false,
+        "isKhuxMaintenance": false,
+        "sessionTO": false,
+        "versionRes": 5
+      },
+      "master": {
+        "revision": 7,
+        "commonRevision": 7,
+        "count": 1
+      },
+      "stage": {
+        "revision": 7,
+        "url": "https://fixture.example/master/stage",
+        "key": "0123456789abcdef0123456789abcdef",
+        "md5": "1bffcf87bfef5da8d6e805641a907df4"
+      }
+    },
+    "/stage/160310": {
+      "ret": {
+        "isMaintenance": false,
+        "isKhuxMaintenance": false,
+        "sessionTO": false,
+        "versionRes": 5
+      },
+      "stories": [
+        {
+          "stageId": 987001,
+          "useAp": 3,
+          "score": 1234,
+          "playStatus": 0,
+          "clearMissionIds": []
+        }
+      ],
+      "newStageId": 987001,
+      "luxRank": 0,
+      "openRankingId": 0
+    }
+  }
+}

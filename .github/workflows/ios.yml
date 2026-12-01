@@ -26,7 +26,7 @@ jobs:
       - run: bash -n tools/ci/package-unsigned-ipa.sh
 
   unsigned-ipa:
-    if: github.event_name == 'workflow_dispatch' && inputs.build_ipa
+    if: github.event_name == 'pull_request' || inputs.build_ipa
     needs: validate
     runs-on: macos-15
     timeout-minutes: 45
@@ -42,6 +42,10 @@ jobs:
             echo '::error::The iOS project and shared scheme are missing. See ios/README.md.'
             exit 1
           fi
+      - name: Run upstream protocol fixtures
+        run: |
+          xcrun swiftc ios/UnionX/Protocol.swift ios/Tests/ProtocolTests.swift -o "$RUNNER_TEMP/protocol-tests"
+          "$RUNNER_TEMP/protocol-tests"
       - name: Archive release build for iPhoneOS
         run: |
           xcodebuild archive \
@@ -49,7 +53,8 @@ jobs:
             -sdk iphoneos -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/UnionX.xcarchive" \
             ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            OTHER_LDFLAGS="-Wl,-no_adhoc_codesign"
       - name: Validate app and package unsigned IPA
         run: |
           bash tools/ci/package-unsigned-ipa.sh \
