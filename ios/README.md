@@ -15,3 +15,5 @@ Local Cloud check:
 ```sh
 bash -n tools/ci/package-unsigned-ipa.sh
 ```
+
+See [the original-client preflight](ORIGINAL-CLIENT.md) for the first Phase 2 compatibility check.
